@@ -1,0 +1,100 @@
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-body">
+                @if(canAction && canAdd){
+                <button type="button" class="btn btn-success" (click)="onAddQuestion()">{{ 'ADD_QUESTION' | translate
+                    }}</button>
+                }
+                <hr>
+                <div class="table-responsive">
+                    <table class="table table-styling">
+                        <thead>
+                            <tr class="table-primary">
+                                <th></th>
+                                <th></th>
+                                <th>{{ 'ITEM_NUMBER_QUESTION'| translate }}</th>
+                                <th>{{ 'QUESTION_QUESTION'| translate }}</th>
+                            </tr>
+                        </thead>
+                        <tbody [formGroup]="questionForm">
+                            <ng-container formArrayName="questions">
+                                <ng-container *ngFor="let questionCtrl of controls; let i = index" [formGroupName]="i">
+                                    <tr>
+                                        <td class="col-1">
+                                            <span class="px-1" *ngIf="questionCtrl.value.mode === 1">
+                                                <a type="button" (click)="onSubmit(i)">
+                                                    <i class="fas fa-check"></i>
+                                                </a>
+                                            </span>
+                                            <span class="px-1" *ngIf="questionCtrl.value.mode === 1">
+                                                <a type="button" (click)="onRemoveQuestion(i)">
+                                                    <i class="fas fa-xmark"></i>
+                                                </a>
+                                            </span>
+                                            <span class="px-1" *ngIf="questionCtrl.value.mode === 3">
+                                                <a type="button" (click)="onUpdate(i)">
+                                                    <i class="fas fa-check"></i>
+                                                </a>
+                                            </span>
+                                            <span class="px-1" *ngIf="questionCtrl.value.mode === 3">
+                                                <a type="button" (click)="onCancelQuestion(i)">
+                                                    <i class="fas fa-xmark"></i>
+                                                </a>
+                                            </span>
+                                            <span class="px-1" *ngIf="questionCtrl.value.mode === 2">
+                                                <a type="button" (click)="onDeleteQuestion(i)">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </span>
+                                            <span class="px-1" *ngIf="questionCtrl.value.mode === 2">
+                                                <a type="button" (click)="onEditQuestion(i)">
+                                                    <i class="fas fa-pen"></i>
+                                                </a>
+                                            </span>
+                                        </td>
+                                        <td class="col-1">
+                                            <span (click)="selectItem(questionCtrl.value.id)"
+                                                *ngIf="questionCtrl.value.mode === 2">
+                                                <a *ngIf="selectedItemId === questionCtrl.value.id">
+                                                    <i class="fa-solid fa-arrow-up-short-wide"></i> 
+                                                </a>
+                                                <a *ngIf="selectedItemId !== questionCtrl.value.id">
+                                                    <i class="fa-solid fa-arrow-down-short-wide"></i>
+                                                </a>
+                                            </span>
+                                        </td>
+                                        <td class="col-2">
+                                            <div *ngIf="questionCtrl.value.mode === 2">
+                                                {{ questionCtrl.value.serialNumber }}
+                                            </div>
+                                            <div *ngIf="questionCtrl.value.mode !== 2">
+                                                <input type="text" class="form-control" formControlName="serialNumber"
+                                                    [readOnly]="true" style="background-color: #e9ecef;">
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div *ngIf="questionCtrl.value.mode === 2">
+                                                {{ questionCtrl.value.questionName }}
+                                            </div>
+                                            <div *ngIf="questionCtrl.value.mode !== 2">
+                                                <textarea type="text" class="form-control"
+                                                    formControlName="questionName"></textarea>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr *ngIf="!!questionCtrl.value.id && selectedItemId === questionCtrl.value.id">
+                                        <td colspan="4">
+                                            <app-answer [questionId]="selectedItemId"
+                                                [answer]="getAnswers(selectedItemId)"></app-answer>
+                                        </td>
+                                    </tr>
+                                </ng-container>
+                            </ng-container>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

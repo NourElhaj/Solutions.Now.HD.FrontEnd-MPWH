@@ -1,0 +1,32 @@
+<div class="modal-header p-2">
+    @if(this.curUser !== requesterNewClar){
+        <h4 class="modal-title" id="modal-basic-title">{{ 'TITLE_REQUEST_CLARIFICATION_TICKET'| translate }}</h4>
+    }@else{
+        <h4 class="modal-title" id="modal-basic-title">{{ 'TITLE_RESPONSE_CLARIFICATION_TICKET'| translate }}</h4>
+    }
+    <a type="button" class="close px-1" style="font-size: larger;" aria-label="Close" (click)="onClose()">
+        <span aria-hidden="true">&times;</span>
+    </a>
+</div>
+<form #form="ngForm" (ngSubmit)="submit(form)" class="was-validated">
+    <div class="modal-body p-2">
+        <div class="form-group" *ngIf="this.curUser !== requesterNewClar">
+            <div class="form-group form-horizontal">
+                <label for="inputRequester" class="col-sm-3 control-label">{{ 'TICKET_REQUESTER_TICKET_CLARIFICATION'| translate }}</label>
+                <input [(ngModel)]="requesterNewClar" class="form-control" id="inputRequester" name="requester" required
+                    [readOnly]="true" style="background-color: #e9ecef;">
+            </div>
+            <label for="inputRequest" class="col-sm-2 control-label">{{ 'REQUEST_TICKET_CLARIFICATION'| translate }}</label>
+            <textarea ngModel class="form-control" id="inputRequest" name="request" required>
+            </textarea>
+        </div>
+        <div class="form-group" *ngIf="this.curUser === requesterNewClar">
+            <label for="inputResponse" class="col-sm-2 control-label">{{ 'RESPONSE_TICKET_CLARIFICATION'| translate }}</label>
+            <textarea ngModel class="form-control" id="inputResponse" name="response" required>
+            </textarea>
+        </div>
+    </div>
+    <div class="modal-footer p-1">
+        <button type="submit" class="btn btn-primary">{{ 'SUBMIT_NEW_CLARIFICATION_TICKET_BUTTON'| translate }}</button>
+    </div>
+</form>

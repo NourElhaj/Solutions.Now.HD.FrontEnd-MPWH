@@ -1,0 +1,88 @@
+<div class="col-md-12" style="margin-left: 0%;">
+    <div class="box box-info">
+        <div class="box-header with-border">
+            <form #form="ngForm" (ngSubmit)="submit(form)" class="was-validated">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group form-horizontal">
+                            <label for="inputOrganization" class="col-sm-6 control-label">{{ 'ORGANIZATION_REPORT'|
+                                translate }}</label>
+                            <select class="form-select select2" id="inputOrganization" name="organization" required
+                                ngModel style="width: 100%">
+                                <option *ngFor="let opt of organizationLU" [value]="opt.descAR">{{opt.descAR}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group form-horizontal">
+                            <label for="inputStatus" class="col-sm-2 control-label">{{ 'STATUS_REPORT'| translate
+                                }}</label>
+                            <select class="form-select select2" id="inputStatus" name="status" required ngModel
+                                style="width: 100%">
+                                <option *ngFor="let opt of statusLU" [value]="opt">{{opt}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer p-1">
+                        <button type="submit" [disabled]="!form.valid" class="btn btn-primary">{{
+                            'SERACH_REPORT'| translate }}</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <hr>
+        <div class="box-body">
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group form-horizontal">
+                        <label for="inputOrganization" class="col-sm-4 control-label">{{ 'TICKET_COUNT_REPORT'|
+                            translate }}</label>
+                        <p>{{this.ticketsCount}}</p>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group form-horizontal">
+                        <label for="inputForm" class="col-sm-4 control-label">{{ 'STATUS_REPORT'| translate }}</label>
+                        <p>{{this.taskStatus}}</p>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group form-horizontal">
+                        <label for="inputForm" class="col-sm-4 control-label">{{ 'ORGANIZATION_REPORT'| translate
+                            }}</label>
+                        <p>{{this.organization}}</p>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="table-responsive">
+                <table class="table table-styling">
+                    <thead>
+                        <tr class="table-primary">
+                            <th>{{ 'CATEGORY_REPORT'| translate }}</th>
+                            <th>{{ 'CATEGORY_DETAILS_REPORT'| translate }}</th>
+                            <th>{{ 'EFFECT_REPORT'| translate }}</th>
+                            <th>{{ 'REPATE_REPORT'| translate }}</th>
+                            <th>{{ 'PRIORITY_REPORT'| translate }}</th>
+                            <th>{{ 'TICKET_CREATE_DATE_REPORT'| translate }}</th>
+                            <th>{{ 'SPECIALIZATION_DATE_REPORT'| translate }}</th>
+                            <th>{{ 'TICKET_CLOSE_DATE_REPORT'| translate }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let data of reportData; let i = index">
+                            <td class="col-1"> {{data.category}} </td>
+                            <td class="col-1"> {{data.categoryDetails}} </td>
+                            <td class="col-1"> {{data.effect}} </td>
+                            <td class="col-1"> {{data.repate}} </td>
+                            <td class="col-3"> {{data.priority}} </td>
+                            <td class="col-1"> {{data.createdDate}} </td>
+                            <td class="col-1"> {{data.specializationDate}} </td>
+                            <td class="col-1"> {{data.closeDate}} </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

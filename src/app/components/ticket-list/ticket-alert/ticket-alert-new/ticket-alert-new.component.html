@@ -1,0 +1,24 @@
+<div class="modal-header p-2">
+    <h4 class="modal-title" id="modal-basic-title">{{ 'TITLE_ALERT_TICKET'| translate }}</h4>
+    <a type="button" class="close px-1" style="font-size: larger;" aria-label="Close" (click)="onClose()">
+        <span aria-hidden="true">&times;</span>
+    </a>
+</div>
+<form #form="ngForm" (ngSubmit)="submit(form)" class="was-validated">
+    <div class="modal-body p-2">
+        <div class="form-group form-horizontal">
+            <label for="inputOrganization" class="col-sm-6 control-label">{{ 'ORGANIZATION_TICKET_ALERT'| translate
+                }}</label>
+            <select class="form-select select2" id="inputOrganization" name="organization" required ngModel
+                style="width: 100%">
+                <option *ngFor="let opt of organizationLU" [value]="opt.id">{{opt.descAR}}</option>
+            </select>
+        </div>
+        <label for="inputDescription" class="col-sm-2 control-label">{{ 'DESCRIPTION_TICKET_ALERT'| translate }}</label>
+        <textarea ngModel class="form-control" id="inputDescription" name="description" required>
+        </textarea>
+    </div>
+    <div class="modal-footer p-1">
+        <button type="submit" class="btn btn-primary">{{ 'SUBMIT_ALERT_TICKET_BUTTON'| translate }}</button>
+    </div>
+</form>

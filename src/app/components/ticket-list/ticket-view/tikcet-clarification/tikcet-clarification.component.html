@@ -1,0 +1,22 @@
+<div class="row">
+    <div class="col-xl-12">
+        <div class="table-responsive">
+            <table class="table table-styling">
+                <thead>
+                    <tr class="table-primary" style="font-size: 14px;">
+                        <th>{{ 'TICKET_REQUESTER_TICKET_CLARIFICATION'| translate }}</th>
+                        <th>{{ 'REQUEST_TICKET_CLARIFICATION'| translate }}</th>
+                        <th>{{ 'RESPONSE_TICKET_CLARIFICATION'| translate }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let data of responseData; let i = index">
+                        <td class="col-1"> {{requester}} </td>
+                        <td class="col-2"> {{data.request}} </td>
+                        <td class="col-2"> {{data.response}} </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

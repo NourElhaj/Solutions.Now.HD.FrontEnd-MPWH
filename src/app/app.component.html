@@ -1,0 +1,8 @@
+<!-- <router-outlet >  
+  [dir]="isRtl ? 'rtl' : 'ltr'"
+  <app-spinner></app-spinner>
+</router-outlet> -->
+
+<div [dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'">
+  <router-outlet></router-outlet>
+</div>

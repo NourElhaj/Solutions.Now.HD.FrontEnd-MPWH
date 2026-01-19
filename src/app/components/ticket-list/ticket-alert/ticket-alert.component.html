@@ -1,0 +1,20 @@
+<div class="row">
+    <div class="col-xl-12">
+        <div class="table-responsive">
+            <table class="table table-styling">
+                <thead>
+                    <tr class="table-primary">
+                        <th>{{ 'ORGANIZATION_TICKET_ALERT'| translate }}</th>
+                        <th>{{ 'DESCRIPTION_TICKET_ALERT'| translate }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let data of responseData; let i = index">
+                        <td class="col-3"> {{data.organization}} </td>
+                        <td class="col-9"> {{data.description}} </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

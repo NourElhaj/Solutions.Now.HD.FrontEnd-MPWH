@@ -1,0 +1,50 @@
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-body">
+                    <div class="row">
+                        <div class="col">
+                            <div style="position: relative;">
+                              <input type="text" class="form-control" [(ngModel)]="searchTerm" placeholder="Search" style="padding-right: 40px;">
+                              <div class="input-group-append">
+                              <a href="javascript:" (click)="onSearch()" class="input-icon" style="position: absolute; top: 50%; transform: translateY(-50%); right: 10px; cursor: pointer;">
+                                <i class="feather icon-search" style="color: #8bb8fc"></i>
+                              </a>
+                              </div>
+                            </div>
+                        </div>
+                      </div>
+                      <hr>
+                <div class="table-responsive">
+                    <table class="table table-styling">
+                        <thead>
+                            <tr class="table-primary">
+                                <th>{{ 'REQUEST_NUMBER_APPROVALHISTORY'| translate }}</th>
+                                <th>{{ 'CREATED_DATE_APPROVALHISTORY'| translate }}</th>
+                                <th>{{ 'ACTION_DATE_APPROVALHISTORY'| translate }}</th>
+                                <th>{{ 'EXPIRED_DATE_APPROVALHISTORY'| translate }}</th>
+                                <th>{{ 'STATUS_APPROVALHISTORY'| translate }}</th>
+                                <th>{{ 'DETAILS_APPROVALHISTORY'| translate }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- <tr *ngFor="let data of responseData; let i = index"> -->
+                                <tr *ngFor="let data of filteredHistories; let i = index">
+                                <td class="col-1" [ngStyle]="{'color': !data.actionDate? 'red': 'wi'}"> {{data.requestSerial}} </td>
+                                <td class="col-1" [ngStyle]="{'color': !data.actionDate? 'red': 'wi'}"> {{data.createdDate}} </td>
+                                <td class="col-1" [ngStyle]="{'color': !data.actionDate? 'red': 'wi'}"> {{data.actionDate}} </td>
+                                <td class="col-1" [ngStyle]="{'color': !data.actionDate? 'red': 'wi'}"> {{data.expiredDate}} </td>
+                                <td class="col-1" [ngStyle]="{'color': !data.actionDate? 'red': 'wi'}"> {{data.status}} </td>
+                                <td class="col-1" routerLinkActive="active" style="text-align: right;" [ngStyle]="{'color': !data.actionDate? 'red': 'wi'}">
+                                    <a routerLink="/{{data.form}}">
+                                        <i class="fas fa-backward"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

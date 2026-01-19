@@ -1,0 +1,222 @@
+<div class="col-md-12" style="margin-left: 0%;">
+    <div class="box box-info">
+        <div class="box-header with-border">
+            <h3 class="box-title">{{ 'TITLE_NEW_TICKET'| translate }}</h3>
+        </div>
+        <form #form="ngForm" (ngSubmit)="register(form)" class="was-validated">
+            <div class="box-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group form-horizontal">
+                            <label for="inputOrganization" class="col-sm-6 control-label">{{ 'ORGANIZATION_TICKET'|
+                                translate }}<span class="required" style="color:red"> *</span></label>
+                            <select class="form-select select2" id="inputOrganization" name="organization" ngModel
+                                required style="width: 100%">
+                                <option *ngFor="let opt of organizationLU" [value]="opt.id">{{opt.descAR}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group form-horizontal">
+                            <label for="inputForm" class="col-sm-2 control-label">{{ 'FORM_TICKET'| translate }}
+                                <span class="required" style="color:red"> *</span>
+                            </label>
+                            <select class="form-select select2" id="inputForm" name="formId" ngModel required
+                                style="width: 100%">
+                                <option *ngFor="let opt of forms" [value]="opt.id">{{opt.name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inpuItemNumber" class="col-sm-6 control-label">{{ 'ITEM_NUMBER_TICKET'|
+                                translate }}</label>
+                            <input [(ngModel)]="this.ticket.itemNumber" class="form-control" id="inpuItemNumber"
+                                name="itemNumber" required [readOnly]="true" style="background-color: #e9ecef;">
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inputCategory" class="col-sm-6 control-label">{{ 'CATEGORY_TICKET'| translate
+                                }} <span class="required" style="color:red"> *</span>
+                                </label>
+                            <select class="form-select select2" id="inputCategory" name="category" ngModel
+                                (click)="onChangeCategory($event)" required style="width: 100%">
+                                <option *ngFor="let opt of categoryLU" [value]="opt.id">{{opt.descAR}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal" *ngIf="this.isTechnicalProblem">
+                            <label for="inputCategoryDetails" class="col control-label">{{ 'CATEGORY_DETAILS_TICKET'|
+                                translate }} <span class="required" style="color:red"> *</span>
+                                </label>
+                            <select class="form-select select2" id="inputCategoryDetails" name="categoryDetails" ngModel
+                                required style="width: 100%">
+                                <option *ngFor="let opt of categoryDetailsLU" [value]="opt.id">{{opt.descAR}}</option>
+                            </select>
+                        </div>
+                        <div class="form-group form-horizontal" *ngIf="this.isOther">
+                            <label for="categoryOther" class="col-sm-6 control-label">{{ 'OTHER'| translate }}
+                            </label>
+                            <input ngModel class="form-control" name="categoryOther" id="categoryOther">
+                          </div>
+                          
+                        <!-- <div class="form-group form-horizontal" *ngIf="this.isOther">
+                            <label for="categoryOther" class="col-sm-6 control-label">{{ 'OTHER'|
+                                translate }}</label>
+                            <input [(ngModel)]="ticket.categoryOther" class="form-control" name="categoryOther">
+                        </div> -->
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inputOperationName" class="col control-label">{{ 'OPREATION_TICKET'| translate
+                                }} <span class="required" style="color:red"> *</span>
+                                </label>
+                            <select class="form-select select2" id="inputOperationName" name="operationName" ngModel
+                                required style="width: 100%">
+                                <option *ngFor="let opt of operationNameLU" [value]="opt.id">{{opt.descAR}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inputRepate" class="col-sm-6 control-label">{{ 'REPATE_TICKET'| translate
+                                }} <span class="required" style="color:red"> *</span>
+                                </label>
+                            <select class="form-select select2" id="inputRepate" name="repate" ngModel required
+                                style="width: 100%">
+                                <option *ngFor="let opt of repateLU" [value]="opt.id">{{opt.descAR}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inputCriticalRate" class="col-sm-3 control-label">{{ 'CRITICAL_RATE_TICKET'|
+                                translate }} <span class="required" style="color:red"> *</span>
+                                </label>
+                            <select class="form-select select2" id="inputCriticalRate" name="criticalRate" ngModel
+                                required style="width: 100%">
+                                <option *ngFor="let opt of criticalRateLU" [value]="opt.id">{{opt.descAR}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inputAttachement" class="col-sm-6 control-label">{{ 'ATTACHEMENT_TICKET'|
+                                translate }}</label>
+                            <!-- <img [src]="ticket.attachement" width="50%" height="50%"> -->
+                            <input type="file" id="attachement" class="form-control" aria-describedby="inputAttachement"
+                                title="sdfsd" name="attachement" ngModel (change)="onFileChange($event)"
+                                aria-label="fileInputLabel">
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inputCreatedDate" class="col-sm-6 control-label">{{ 'CREATED_DATE_TICKET'|
+                                translate }}</label>
+                            <input [(ngModel)]="ticket.createdAt" class="form-control" id="inputCreatedDate"
+                                name="createdDate" required [readOnly]="true" style="background-color: #e9ecef;">
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inputUrlProblem" class="col-sm-3 control-label">{{ 'URL_PROBLEM_TICKET'|
+                                translate }}</label>
+                            <input ngModel class="form-control" id="inputUrlProblem" name="urlProblem">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inputOsType" class="col-sm-8 control-label">{{ 'OS_TYPE_TICKET'| translate
+                                }}</label>
+                            <input ngModel class="form-control" id="inputOsType" name="osType">
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inputOsVersion" class="col-sm-8 control-label">{{ 'OS_VERSION_TICKET'| translate
+                                }}</label>
+                            <input ngModel class="form-control" id="inputOsVersion" name="osVersion">
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inputPhoneNumber" class="col control-label">{{ 'PHONE_NUMBER_TICKET'| translate
+                                }} <span class="required" style="color:red"> *</span>
+                                </label>
+                            <input ngModel class="form-control" id="inputPhoneNumber" name="phoneNumber" required
+                                pattern="^07[7-9][0-9]{7}$">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inputPriority" class="col-sm-2 control-label">{{ 'PRIORITY_TICKET'| translate
+                                }} <span class="required" style="color:red"> *</span>
+                                </label>
+                            <select class="form-select select2" id="inputPriority" name="priority" ngModel required
+                                style="width: 100%">
+                                <option *ngFor="let opt of priorityLU" [value]="opt.id">{{opt.descAR}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inputEffect" class="col-sm-8 control-label">{{ 'EFFECT_TICKET'| translate
+                                }} <span class="required" style="color:red"> *</span>
+                                </label>
+                            <select class="form-select select2" id="inputEffect" name="effect" ngModel required
+                                style="width: 100%">
+                                <option *ngFor="let opt of effectLU" [value]="opt.id">{{opt.descAR}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group form-horizontal">
+                            <label for="inputStatus" class="col-sm-8 control-label">{{ 'STATUS_TICKET'| translate
+                                }}</label>
+                            <input [(ngModel)]="this.status" class="form-control" id="inputStatus"
+                                name="status" required [readOnly]="true" style="background-color: #e9ecef;">
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group form-horizontal">
+                            <label for="inputSummry" class="col-sm-4 control-label">{{ 'SUMMARY_TICKET'| translate
+                                }} <span class="required" style="color:red"> *</span>
+                                </label>
+                            <textarea ngModel class="form-control" id="inputSummry" name="summary" required>
+                        </textarea>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group form-horizontal">
+                            <label for="inputDescription" class="col-sm-4 control-label">{{ 'DESCRIPTION_TICKET'|
+                                translate }} <span class="required" style="color:red"> *</span>
+                                </label>
+                            <textarea ngModel class="form-control" id="inputDescription" name="description" required>
+                        </textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="box-footer" style="text-align: left;">
+                    <button type="submit" [disabled]="!form.valid || !this.canAdd" class="btn btn-info pull-right">{{
+                        'SUBMIT_NEW_TICKET_BUTTON'| translate }}</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

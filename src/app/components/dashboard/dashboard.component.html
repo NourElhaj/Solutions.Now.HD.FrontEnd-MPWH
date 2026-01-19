@@ -1,0 +1,89 @@
+<div class="row">
+    <!-- order-card start -->
+    <!-- <div [dir]="translate.currentLang === 'ar' ? 'rtl' : 'ltr'"> -->
+    <div class="col-md-6 col-xl-3" *ngFor="let card of cards">
+        <app-card [hidHeader]="true" cardClass="{{ card.background }} order-card">
+            <h6 class="text-white">{{ card.title }}</h6>
+            <h2 class="text-end text-white"><i class="feather {{ card.icon }} float-start"></i><span>{{ card.number
+                    }}</span>
+            </h2>
+            <p class="m-b-0">{{ card.text }}<span class="float-end">{{ card.no }}</span></p>
+        </app-card>
+    </div>
+    <!-- order-card end -->
+<!-- conversion-section start -->
+<div class="col-lg-4 col-md-12">
+    <app-card [hidHeader]="true" footerClass="border border-top-0 p-0 overflow-hidden" [isCardFooter]="true">
+        <h6>{{'SERVICE_TICKETS_PERCENTAGE' | translate}}</h6>
+        <h4 class="m-0">{{ this.responseData.serviceTicketsRatio}}% : {{ this.responseData.serviceTickets}}</h4>
+        <!-- <span>Purchased</span> -->
+        <div class="app-card-footer"> </div>
+    </app-card>
+    <app-card [hidHeader]="true" footerClass="border border-top-0 p-0 overflow-hidden" [isCardFooter]="true">
+        <h6>{{'NETWORK_CONNECTIVITY_TICKETS_PERCENTAGE' | translate}}</h6>
+        <h4 class="m-0">{{ this.responseData.networkTicketsRatio}}% : {{ this.responseData.networkTickets}}</h4>
+        <!-- <span>Purchased</span> -->
+        <div class="app-card-footer"> </div>
+    </app-card>
+</div>
+<div class="col-lg-4 col-md-12">
+    <app-card [hidHeader]="true" footerClass="border border-top-0 p-0 overflow-hidden" [isCardFooter]="true">
+        <h6>{{'PROGRAMMING_TICKETS_RATIO' | translate}}</h6>
+        <h4 class="m-0">{{ this.responseData.programmingTicketsRatio}}% : {{ this.responseData.programmingTickets}}</h4>
+        <!-- <span>Purchased</span> -->
+        <div class="app-card-footer"> </div>
+    </app-card>
+    <app-card [hidHeader]="true" footerClass="border border-top-0 p-0 overflow-hidden" [isCardFooter]="true">
+        <h6>{{'CMIS_TICKETS_PERCENTAGE' | translate}}</h6>
+        <h4 class="m-0">{{ this.responseData.cmisTicketsRatio}}% : {{ this.responseData.cmisTickets}}</h4>
+        <!-- <span>Purchased</span> -->
+        <div class="app-card-footer"> </div>
+    </app-card>
+</div>
+
+    <!-- account-section start -->
+    <div class="col-xl-4 col-md-12">
+        <div class="row">
+            <div class="col-md-12">
+                <app-card [hidHeader]="true">
+                    <div class="row">
+                        <div class="col-auto">
+                            <span>{{'TICKETS' | translate}}</span>
+                        </div>
+                        <div class="col text-end">
+                            <h2 class="mb-0">{{this.responseData.closedTickets + this.responseData.newTickets 
+                                                + this.responseData.pausedTickets + this.responseData.solvedTickets}}</h2>
+                        </div>
+                    </div>
+                    <apx-chart [series]="chartOptions_1.series!" [chart]="chartOptions_1.chart!"
+                        [stroke]="chartOptions_1.stroke!" [dataLabels]="chartOptions_1.dataLabels!"
+                        [labels]="chartOptions_1.labels!" [legend]="chartOptions_1.legend!"
+                        [colors]="chartOptions_1.colors!" [fill]="chartOptions_1.fill!" [grid]="chartOptions_1.grid!">
+                        [plotOptions]="chartOptions_1.plotOptions" [tooltip]="chartOptions_1.tooltip"
+                    </apx-chart>
+                    <div class="row mt-3 text-center">
+                        <div class="col">
+                            <h3 class="m-0"><i class="fas fa-circle f-10 m-r-5 " style="color:  #9da5b4;"></i>{{this.responseData.closedTickets}}</h3>
+                            <span class="ms-1">{{'CLOSED_TICKETS' | translate}}</span>
+                        </div>
+                        <div class="col">
+                            <h3 class="m-0"><i class="fas fa-circle  f-10 m-r-5" style="color: #6096ba;"></i>{{this.responseData.solvedTickets}}</h3>
+                            <span class="ms-1">{{'SOLVED_TICKETS' | translate}}</span>
+                        </div>
+                        <div class="col">
+                            <h3 class="m-0"><i class="fas fa-circle f-10 m-r-5" style="color:#274c77"></i>{{this.responseData.pausedTickets}}</h3>
+                            <span class="ms-1">{{'PAUSED_TICKETS' | translate}}</span>
+                        </div>
+                        <div class="col">
+                            <h3 class="m-0"><i class="fas fa-circle f-10 m-r-5" style="color:  #a3cef1;"></i>{{this.responseData.newTickets}}</h3>
+                            <span class="ms-1">{{'NEW_TICKETS' | translate}}</span>
+                        </div>
+                    </div>
+                </app-card>
+            </div>
+        </div>
+    </div>
+
+    <!-- account-section end -->
+
+</div>

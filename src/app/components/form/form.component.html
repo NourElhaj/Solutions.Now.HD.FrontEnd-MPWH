@@ -1,0 +1,106 @@
+<div class="row">
+  <div class="col-xl-12">
+    <div class="card">
+      <div class="card-body">
+        <button type="button" class="btn btn-success" (click)="onAddForm()">{{"ADD_FORMS"|translate}}</button>
+        <hr>
+        <div class="table-responsive">
+          <table class="table table-styling">
+            <thead>
+              <tr class="table-primary">
+                <th></th>
+                <th>{{ "NAME_FORM"| translate }}</th>
+                <th>{{ "DESCRIPTION_FORM"| translate }}</th>
+                <th>{{ 'USER_FORM'| translate }}</th>
+              </tr>
+            </thead>
+            <tbody [formGroup]="formForm" class="was-validated">
+              <ng-container formArrayName="forms" >
+                <tr *ngFor="let formCtrl of controls; let i = index" [formGroupName]="i">
+                  <td class="col-1">
+                    <span class="px-1" [disabled]="!formCtrl.valid" *ngIf="formCtrl.value.mode === 1">
+                      <a type="button" [disabled]="!formCtrl.valid" (click)="onSubmit(i)">
+                        <i class="fas fa-check"></i>
+                      </a>
+                    </span>
+                    <span class="px-1" *ngIf="formCtrl.value.mode === 1">
+                      <a type="button" (click)="onRemoveForm(i)">
+                        <i class="fas fa-xmark"></i>
+                      </a>
+                    </span>
+                    <span class="px-1" *ngIf="formCtrl.value.mode === 3">
+                      <a type="button" [disabled]="!formCtrl.valid" (click)="onUpdate(i)">
+                        <i class="fas fa-check"></i>
+                      </a>
+                    </span>
+                    <span class="px-1" *ngIf="formCtrl.value.mode === 3">
+                      <a type="button" (click)="onCancelEdit(i)">
+                        <i class="fas fa-xmark"></i>
+                      </a>
+                    </span>
+                    <span class="px-1" *ngIf="formCtrl.value.mode === 2">
+                      <a type="button" (click)="onDeleteForm(i)">
+                        <i class="fas fa-trash"></i>
+                      </a>
+                    </span>
+                    <span class="px-1" *ngIf="formCtrl.value.mode === 2">
+                      <a type="button" (click)="onEditForm(i)">
+                        <i class="fas fa-pen"></i>
+                      </a>
+                    </span>
+                  </td>
+                  <td class="col-3">
+                    <div *ngIf="formCtrl.value.mode === 2">
+                      {{ formCtrl.value.name }}
+                    </div>
+                    <div *ngIf="formCtrl.value.mode !== 2">
+                      <select class="form-select select2" id="inputOrganization" required formControlName="name"
+                        [(ngModel)]="formCtrl.value.name" style="width: 100%" >
+                        @for (opt of organizationLU; track $index) {
+                          <!-- @if (opt.descAR != formCtrl.value.name && opt.flag) { -->
+                          @if (opt.flag) {
+                            <option [value]="opt.id">{{opt.descAR}}</option>
+                          }@else if (!opt.flag && opt.descAR == formCtrl.value.currnetName) {
+                            <option [value]="formCtrl.value.currnetName" selected>{{formCtrl.value.currnetName}}</option>
+                          }
+                          <!-- @else{
+                            <option [value]="formCtrl.value.name" selected>{{formCtrl.value.name}}</option>
+                          } -->
+                        }
+                      </select>
+                    </div>
+                  </td>
+                  <td class="col-5">
+                    <div *ngIf="formCtrl.value.mode === 2">
+                      {{ formCtrl.value.description }}
+                    </div>
+                    <div *ngIf="formCtrl.value.mode !== 2">
+                      <textarea type="text" class="form-control" required formControlName="description"></textarea>
+                    </div>
+                  </td>
+                  <td class="col-3">
+                    <div *ngIf="formCtrl.value.mode === 2">
+                      {{ formCtrl.value.userName }}
+                    </div>
+                    <div *ngIf="formCtrl.value.mode !== 2">
+                      <select class="form-select select2" id="inputUsername" formControlName="userName"
+                        [(ngModel)]="formCtrl.value.userName" style="width: 100%">
+                        @for (opt of usersList; track $index) {
+                          @if (opt.userName != formCtrl.value.userName) {
+                            <option [value]="opt.id">{{opt.userName}}</option>
+                          }@else{
+                            <option [value]="formCtrl.value.userName" selected>{{formCtrl.value.userName}}</option>
+                          }
+                        }
+                      </select>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

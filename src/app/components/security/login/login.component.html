@@ -1,0 +1,57 @@
+<!-- <div class="row justify-content-md-center mt-5">
+    <div class="col-sm-8 col-sm-offset-2 col-md-6 col-md-offset-3 col-lg-4 col-lg-offset-4">
+        <div class="card">
+            <div class="card-body">
+                <form class="form-horizontal" #form="ngForm" (ngSubmit)="login(form)">
+                    <div class="box-header with-border text-center">
+                        <h4 class="mb-4">Help Desk</h4>
+                    </div>
+                    <input type="username" ngModel class="form-control mb-4" name="username" placeholder="Username"
+                        required>
+                    <input type="password" ngModel class="form-control mb-4" id="inputPassword" name="password"
+                        placeholder="Password" password required>
+                </form>
+            </div>
+        </div>
+    </div>
+</div> -->
+<div class="auth-wrapper">
+    <div class="auth-content">
+        <div class="card">
+            <div *ngIf="isLoading" style="text-align: center;">
+                <app-loading-spinner></app-loading-spinner>
+            </div>
+            <div class="row align-items-center text-center">
+                <div class="col-md-12">
+                    <div class="card-body">
+                        <!-- <img src="assets/images/logo-dark.png" alt="logo" class="img-fluid mb-4" /> -->
+                        <h3 class="mb-3 f-w-400">{{ 'TITAL_LOGIN'| translate }}</h3>
+                        <form #form="ngForm" (ngSubmit)="login(form)">
+                            <div class="input-group mb-3">
+                                <span class="input-group-text" id="basic-addon1">
+                                    <i class="feather icon-user"></i></span>
+                                <input type="text" class="form-control" ngModel required placeholder="{{ 'USERNAME_LOGIN'| translate }}"
+                                    aria-label="Username" name="username" aria-describedby="basic-addon1" />
+                            </div>
+                            <div class="input-group mb-4">
+                                <span class="input-group-text" id="basic-addon3">
+                                    <i class="feather icon-lock"></i></span>
+                                <input type="password" class="form-control" ngModel required placeholder="{{ 'PASSWORD_LOGIN'| translate }}"
+                                    aria-label="Password" name="password" aria-describedby="basic-addon3" />
+                            </div>
+                            <!-- <div class="form-group text-start mt-2">
+                                <div class="checkbox checkbox-primary d-inline">
+                                 <input type="checkbox" name="checkbox-fill-2" id="checkbox-fill-2" />
+                             <label for="checkbox-fill-2" class="cr">Send me the <a href="javascript:"> Newsletter </a> weekly.</label>
+                             </div>
+                               </div> -->
+                            <div class="d-grid">
+                                <button type="submit" [disabled]="!form.valid" class="btn btn-primary">{{ 'LOGIN_BUTTON'| translate }}</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<div>

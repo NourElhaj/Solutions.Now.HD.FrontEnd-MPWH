@@ -1,0 +1,24 @@
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <button class="btn btn-success" (click)="onNewRole(contentAdd)">{{'ADD_ROLE' | translate}}</button>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <app-role-item *ngFor="let roleEl of roles; let i=index" [index]="i" [role]="roleEl" 
+                                                [roleSerivce]="this.roleSerives">
+                        </app-role-item>                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #contentAdd let-modal>
+    <app-role-edit [modalService]="this.modalService"></app-role-edit>
+</ng-template>

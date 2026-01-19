@@ -1,0 +1,163 @@
+<div class="row">
+    <h3>{{this.theLast && this.ticketSolution.id? this.itemNumber - 1 :  '(' + this.itemNumber + ')' }} 
+        {{ this.solutionLabel }}
+    </h3>
+    <!-- <h3>{{this.solutionLabel}}</h3> -->
+</div>
+<form #form="ngForm" (ngSubmit)="submit(form)" class="was-validated">
+    <div class="row form-group">
+        <div class="col-sm-4"
+            *ngIf="(this.theLast && this.curStep == 1) || (!this.theLast && this.ticketSolution.specialization)">
+            <label for="inputSpecialization" class="col-sm-6 control-label" style="font-weight: bold">{{ 'SPECIALIZATION_TICKET_SOLUTION'|
+                translate }}</label>
+            <div style="display: flex;" *ngIf="this.theLast">
+                <div *ngFor="let opt of formsLU" class="custom-control custom-radio ps-3">
+                    <input type="radio" id="{{opt.id}}" [value]="opt.id" (click)="onChangeSepcialization($event)"
+                        required [(ngModel)]="this.ticketSolution.specialization" name="specialization"
+                        class="custom-control-input" />
+                    <label class="custom-control-label ps-6" style="padding-inline: 5px;"
+                        for="{{opt.id}}">{{opt.descAR}}</label>
+                </div>
+            </div>
+            <div *ngIf="!this.theLast">
+                {{ this.ticketSolution.specialization}}
+            </div>
+        </div>
+        <div class="col-sm-4"
+            *ngIf="(!this.theLast && this.ticketSolution.organization) || (this.theLast && ((this.isTransfer && this.curStep == 1) || this.curStep == 3))">
+            <label for="inputOrganization" class="col-sm-6 control-label" style="font-weight: bold">{{ 'ORGANIZATION_TICKET_SOLUTION'| translate
+                }}</label>
+            <select *ngIf="this.theLast" class="form-select select2" id="inputOrganization" name="organization" required
+                [(ngModel)]="this.ticketSolution.organization" style="width: 100%">
+                <option *ngFor="let opt of organizationLU" [value]="opt.id">{{opt.descAR}}</option>
+            </select>
+            <div *ngIf="!this.theLast">
+                {{ this.ticketSolution.organization}}
+            </div>
+        </div>
+        <div class="col-sm-4"
+            *ngIf="(!this.theLast && this.ticketSolution.attachement) || (this.theLast && ((!this.isTransfer && this.curStep == 1) || this.curStep > 1))">
+            <label for="inputAttachement" class="col-sm-6 control-label" style="font-weight: bold">{{ 'ATTACHEMENT_TICKET_SOLUTION'| translate
+                }}</label>
+            <!-- <img [src]="ticket.attachement" width="50%" height="50%"> -->
+            <input *ngIf="this.theLast" type="file" id="attachement" class="form-control"
+                aria-describedby="inputAttachement" aria-label="Upload" name="attachement" ngModel required
+                [innerHTML]="'fdg'" (change)="onFileChange($event)" style="width: 100%">
+            <div *ngIf="!this.theLast">
+                <div>
+                  <!-- <a href="{{this.basedUrl}}/{{this.ticketSolution.attachement}}" target="_blank">
+                        {{this.ticketSolution.attachement?.substring(this.ticketSolution.attachement?.lastIndexOf('/') +
+                        1,this.ticketSolution.attachement.length)}}
+                    </a>
+                -->
+                    <a (click)="downloadFile(this.ticketSolution.attachement)" style="cursor: pointer; color: blue; text-decoration: underline;">
+                        {{ this.ticketSolution.attachement?.substring(this.ticketSolution.attachement?.lastIndexOf('/') + 1) }}
+                    </a>  
+                         
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <label for="inpuStatus" class="col-sm-3 control-label" style="font-weight: bold">{{ 'STATUS_TICKET_SOLUTION'| translate }}</label>
+            <select *ngIf="this.theLast" class="form-select select2" id="inputStatus" name="status"
+                [(ngModel)]="this.ticketSolution.status" required style="width: 100%" (change)="onChangeStatus($event)">
+                <option *ngFor="let opt of statusLU" [value]="opt.id">{{opt.descAR}}</option>
+            </select>
+            <div *ngIf="!this.theLast">
+                {{ this.ticketSolution.status}}
+            </div>
+        </div>
+        <div class="col-sm-4"
+            *ngIf="(!this.theLast && this.ticketSolution.priority) || (this.theLast && this.curStep == 1)">
+            <label for="inputPriority" class="col-sm-2 control-label" style="font-weight: bold">{{ 'PRIORITY_TICKET_SOLUTION'| translate
+                }}</label>
+            <select *ngIf="this.theLast" class="form-select select2" id="inputPriority" name="priority" required
+                [(ngModel)]="this.ticketSolution.priority" style="width: 100%">
+                <option *ngFor="let opt of priorityLU" [value]="opt.id">{{opt.descAR}}</option>
+            </select>
+            <div *ngIf="!this.theLast">
+                {{ this.ticketSolution.priority}}
+            </div>
+        </div>
+        <div class="col-sm-4" *ngIf="(!this.theLast && this.ticketSolution.notes) || this.theLast">
+            <label for="inputNotes" class="col-sm-2 control-label" style="font-weight: bold">{{ 'NOTES_TICKET_SOLUTION'| translate }}</label>
+            <textarea *ngIf="this.theLast" class="form-control select2" id="inputNotes" name="notes"
+                [(ngModel)]="this.ticketSolution.notes">
+                </textarea>
+            <div *ngIf="!this.theLast">
+                {{ this.ticketSolution.notes}}
+            </div>
+        </div>
+        <div class="col-sm-4" *ngIf="this.isReject">
+            <label for="inputRejectReason" class="col-sm-4 control-label" style="font-weight: bold">{{ 'REJECT_REASON_TICKET_SOLUTION'| translate
+                }}</label>
+            <textarea *ngIf="this.theLast" class="form-control select2" id="inputRejectReason" required
+                name="rejectReason" required [(ngModel)]="this.ticketSolution.rejectReason">
+                </textarea>
+            <div *ngIf="!this.theLast">
+                {{ this.ticketSolution.rejectReason}}
+            </div>
+        </div>
+    </div>
+    <hr>
+    <!-- <div *ngIf="canEdit && this.theLast" style="text-align: left;">
+        <button type="button" [disabled]="!form.valid" class="btn btn-info pull-right mx-1"
+            (click)="onSaveOnly(form)">{{
+            'SAVE_ONLY_SOLUTION_TICKET_BUTTON' | translate }}</button>
+    </div>
+    <hr>
+    <div class="box-footer" *ngIf="canEdit && this.theLast"  style="text-align: left;">
+        <button type="submit" [disabled]="!form.valid" class="btn btn-info pull-right mx-1">
+            {{ this.submitTitle | translate }}</button>
+        <button type="button" class="btn btn-info pull-right mx-1" *ngIf="this.curStep == 1"
+            (click)="onFinalReject(form)">{{ 'FINAL_REJECT_SOLUTION_TICKET_BUTTON'| translate }}</button>
+        <button type="button" class="btn btn-info pull-right mx-1" *ngIf="this.curStep == 1"
+            (click)="onBack(content)">{{ 'REQUEST_CLARIFICATION_SOLUTION_TICKET_BUTTON'| translate }}</button>
+        <button type="button" class="btn btn-info pull-right mx-1" *ngIf="this.curStep == 3" (click)="onReject(form)">{{
+            'REJECT_SOLUTION_TICKET_BUTTON'| translate }}</button>
+    </div> khaled --> 
+
+<div *ngIf="canEdit && this.theLast" style="text-align: left;">
+    <div>
+        <button type="button" ((click))="!form.valid" class="btn btn-info mx-1"
+            (click)="onSaveOnly(form)">{{ 'SAVE_ONLY_SOLUTION_TICKET_BUTTON' | translate }}</button>
+        <button type="submit" [disabled]="!form.valid" class="btn btn-info mx-1">
+            {{ this.submitTitle | translate }}</button>
+        <button type="button" class="btn btn-info mx-1" *ngIf="this.curStep == 1"
+            (click)="onFinalReject(form)">{{ 'FINAL_REJECT_SOLUTION_TICKET_BUTTON'| translate }}</button>
+        <button type="button" class="btn btn-info mx-1" *ngIf="this.curStep == 1"
+            (click)="onBack(content)">{{ 'REQUEST_CLARIFICATION_SOLUTION_TICKET_BUTTON'| translate }}</button>
+        <button type="button" class="btn btn-info mx-1" *ngIf="this.curStep == 3" 
+            (click)="onReject(form)">{{ 'REJECT_SOLUTION_TICKET_BUTTON'| translate }}</button>
+        <!-- <div *ngIf="(!this.theLast && this.ticketSolution.attachement) || (this.theLast && ((!this.isTransfer && this.curStep == 1) || this.curStep > 1))">
+                <button  type="button" class="btn btn-info mx-1" *ngIf="this.curStep == 1 && this.theLast" 
+                (click)="onReject(form)">{{ 'SUBMIT_3_SOLUTION_TICKET_BUTTON'| translate }}</button>
+        </div> -->
+    </div>
+
+</div> 
+
+<!-- <div *ngIf="canEdit && this.theLast" style="text-align: left;">
+    <div>
+        <button type="button" ((click))="!form.valid" class="btn btn-info mx-1"
+            (click)="onSaveOnly(form)">{{ 'SAVE_ONLY_SOLUTION_TICKET_BUTTON' | translate }}</button>
+        <button type="submit" *ngIf="(!this.theLast && this.ticketSolution.organization) || (this.theLast && ((this.isTransfer && this.curStep == 1) || this.curStep == 3))" [disabled]="!form.valid" class="btn btn-info mx-1">
+            {{ this.submitTitle | translate }}</button>
+        <button type="button" class="btn btn-info mx-1" *ngIf="this.curStep == 1"
+            (click)="onFinalReject(form)">{{ 'FINAL_REJECT_SOLUTION_TICKET_BUTTON'| translate }}</button>
+        <button type="button" class="btn btn-info mx-1" *ngIf="this.curStep == 1"
+            (click)="onBack(content)">{{ 'REQUEST_CLARIFICATION_SOLUTION_TICKET_BUTTON'| translate }}</button>
+        <button type="button" class="btn btn-info mx-1" *ngIf="this.curStep == 3" 
+            (click)="onReject(form)">{{ 'REJECT_SOLUTION_TICKET_BUTTON'| translate }}</button>
+        
+        <button type="button" [disabled]="!form.valid" class="btn btn-info mx-1" *ngIf="(!this.theLast && this.ticketSolution.attachement) || (this.theLast && ((!this.isTransfer && this.curStep == 1) || this.curStep > 1)) && this.curStep == 1 && this.theLast" 
+            (click)="onReject(form)">{{ 'SUBMIT_3_SOLUTION_TICKET_BUTTON'| translate }}</button>
+    </div>
+</div> Nour-->
+
+</form>
+
+<ng-template #content let-modal>
+    <app-ticket-clarification-new [requesterNewClar]="requesterSol"
+        [modalService]="this.modalService"></app-ticket-clarification-new>
+</ng-template>

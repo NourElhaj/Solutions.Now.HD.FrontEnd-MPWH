@@ -1,0 +1,109 @@
+/* You can add global styles to this file, and also import other style files */
+body{
+    background-color:#f5f5f5;
+}
+
+html, body { 
+    height: 100%; 
+}
+
+body { 
+    margin: 0; 
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.5rem 0.5rem;
+}
+
+.fa-trash{
+    color: #ff4747;
+}
+
+.fa-xmark {
+    color: #ff4747;
+}
+
+.fa-pen{
+    color: steelblue;
+}
+
+.fa-check{
+    color: limegreen;
+}
+
+.fa-bell{
+    color: orange;
+}
+/*.ng-tns-c2914700491-9{
+    background-color: #283618;
+    
+}*/
+.ng-tns-c2914700491-9{
+    background-color: #6096ba;
+    border-radius: 8px;
+    border: none;
+}
+.ng-tns-c2914700491-8{
+    background-color:#3a506b;
+    border-radius: 8px;
+    border: none;
+}
+.ng-tns-c2914700491-7{
+    background-color: #8d99ae;
+    border-radius: 8px;
+    border: none;
+}
+.ng-tns-c2914700491-6{
+    background-color: #a3cef1;
+    border-radius: 8px;
+    border: none;
+    
+}
+.pcoded-header.header-blue{
+    background: none;
+}
+.pcoded-header.header-blue{
+    background-color: #274c77;
+}
+.pcoded-main-container{
+    margin-left: 0px;
+}
+.b-brand{
+    margin-right: 30px;
+}
+.pcoded-header.header-blue .input-group .input-group-text, .pcoded-header.header-blue a:hover{
+
+    color: white;
+    cursor: pointer;
+}
+/*
+.pcoded-main-container{
+    margin-right: 0px;
+}*/
+/* 
+.pcoded-content{
+    position: relative;
+    display: block;
+    padding: 25px;
+    width: 119%;
+    padding-left: 20%;
+} */
+/* 
+.pcoded-header .ms-auto{
+    margin-left: -0px;
+}
+.pcoded-header .ms-auto{
+    padding-left: 550px;
+} */
+.pcoded-header .m-header{
+    flex-direction: column-reverse;
+}
+.pcoded-header.header-blue .input-group .input-group-text, .pcoded-header.header-blue a, .pcoded-header.header-blue
+{
+    margin-right: 10px;
+}
+/* .pcoded-content{
+    direction: ltr;
+} */
+
+

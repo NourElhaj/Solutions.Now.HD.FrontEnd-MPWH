@@ -1,0 +1,78 @@
+<div class="row">
+    <div class="col-xl-12">
+      <div class="card">
+        <div class="card-body">
+          <button type="button" class="btn btn-success" (click)="onAddAnswer()">{{ 'ADD_ANSWER'| translate }}</button>
+          <hr>
+          <div class="table-responsive">
+            <table class="table table-styling">
+              <thead>
+                <tr class="table-primary">
+                  <th></th>
+                  <th>{{ 'ANSWER_ANSWER'| translate }}</th>
+                  <th>{{ 'ANSWER_ATTACHEMENT_ANSWER'| translate }}</th>
+                </tr>
+              </thead>
+              <tbody [formGroup]="answerForm">
+                <ng-container formArrayName="answers">
+                  <tr *ngFor="let answerCtrl of controls; let i = index" [formGroupName]="i">
+                    <td class="col-1">
+                      <span class="px-1" *ngIf="answerCtrl.value.mode === 1">
+                        <a type="button" (click)="onSubmit(i)">
+                          <i class="fas fa-check"></i>
+                        </a>
+                      </span>
+                      <span class="px-1" *ngIf="answerCtrl.value.mode === 1">
+                        <a type="button" (click)="onRemoveAnswer(i)">
+                          <i class="fas fa-xmark"></i>
+                        </a>
+                      </span>
+                      <span class="px-1" *ngIf="answerCtrl.value.mode === 3">
+                        <a type="button" (click)="onUpdate(i)">
+                          <i class="fas fa-check"></i>
+                        </a>
+                      </span>
+                      <span class="px-1" *ngIf="answerCtrl.value.mode === 3">
+                        <a type="button" (click)="onCancelAnswer(i)">
+                          <i class="fas fa-xmark"></i>
+                        </a>
+                      </span>
+                      <span class="px-1" *ngIf="answerCtrl.value.mode === 2">
+                        <a type="button" (click)="onDeleteAnswer(i)">
+                          <i class="fas fa-trash"></i>
+                        </a>
+                      </span>
+                      <span class="px-1" *ngIf="answerCtrl.value.mode === 2">
+                        <a type="button" (click)="onEditAnswer(i)">
+                          <i class="fas fa-pen"></i>
+                        </a>
+                      </span>
+                    </td>
+                    <td class="col-4">
+                      <div *ngIf="answerCtrl.value.mode === 2">
+                        {{ answerCtrl.value.answerName }}
+                      </div>
+                      <div *ngIf="answerCtrl.value.mode !== 2">
+                        <textarea type="text" class="form-control" formControlName="answerName"></textarea>
+                      </div>
+                    </td>   
+                    <td class="col-3">
+                      <div *ngIf="answerCtrl.value.mode === 2">
+                        <a (click)="downloadFile(answerCtrl.value.attachement)" style="cursor: pointer; color: blue; text-decoration: underline;">
+                          {{ answerCtrl.value.attachement?.substring(answerCtrl.value.attachement?.lastIndexOf('/') + 1) }}
+                        </a>
+                      </div>
+                      <div *ngIf="answerCtrl.value.mode !== 2">
+                        <input type="file" id="attachement" class="form-control" aria-describedby="inputAttachement"
+                        aria-label="Upload" name="attachement" (change)="onFileChange($event,i)">
+                        </div>
+                    </td>                 
+                  </tr>
+                </ng-container>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

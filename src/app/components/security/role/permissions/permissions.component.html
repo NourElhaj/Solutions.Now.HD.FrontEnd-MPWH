@@ -1,0 +1,36 @@
+<div class="col-sm-12">
+  <div class="card">
+    <div class="card-body"> 
+      <div class="row">
+          <div class="col-xs-12">
+              <button class="btn btn-success" (click)="onUpdatePermission()">{{'UPDATE_PERMISSIONS_BUTTON' | translate}}</button>
+          </div>
+      </div>
+      <hr>
+      <div class="table-responsive">
+        <table class="table table-styling">
+          <thead>
+            <tr class="table-primary">
+              <th>{{ "SCREEN_PERMISSIONS"| translate }}</th>
+              <th>{{ "AUTH_PERMISSIONS"| translate }}</th>
+            </tr>
+          </thead>
+          <tbody [formGroup]="formForm">
+            <ng-container formArrayName="forms">
+              <tr *ngFor="let formCtrl of controls; let i = index" [formGroupName]="i">
+                <td class="col-3">
+                  {{formCtrl.value.screen}}
+                </td>
+                <td class="col-1">
+                  <input class="form-check-input" type="checkbox" [checked]="formCtrl.access" 
+                    formControlName="access"
+                    id="invalidAccess" required />
+                </td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

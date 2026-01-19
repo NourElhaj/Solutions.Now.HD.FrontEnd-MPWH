@@ -1,0 +1,67 @@
+<!-- <app-nav-search></app-nav-search> -->
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col">
+                        <button *ngIf="canAdd" type="button" class="btn btn-success" (click)="onAddTicket()">{{'ADD_TICKET'|translate}}</button>
+                    </div>
+                    <div class="col">
+                        <div style="position: relative;">
+                          <input type="text" class="form-control" [(ngModel)]="searchTerm" placeholder="Search" style="padding-right: 40px;">
+                          <div class="input-group-append">
+                          <a href="javascript:" (click)="onSearch()" class="input-icon" style="position: absolute; top: 50%; transform: translateY(-50%); right: 10px; cursor: pointer;">
+                            <i class="feather icon-search" style="color: #8bb8fc"></i>
+                          </a>
+                          </div>
+                        </div>
+                    </div>
+                  </div>
+                <hr>
+                <div class="table-responsive">
+                    <table class="table table-styling">
+                        <thead>
+                            <tr class="table-primary">
+                                <th></th>
+                                <th>{{ 'ITEM_NUMBER_TICKET'| translate }}</th>
+                                <th>{{ 'FORM_TICKET'| translate }}</th>
+                                <th>{{ 'CATEGORY_TICKET'| translate }}</th>
+                                <th>{{ 'CATEGORY_DETAILS_TICKET'| translate }}</th>
+                                <th>{{ 'OPREATION_TICKET'| translate }}</th>
+                                <th>{{ 'ORGANIZATION_TICKET_ALERT'| translate }}</th>
+                                <th>{{ 'STATUS_TICKET'| translate }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of filteredTickets; let i = index">
+                                <td class="col-1">
+                                    <span class="px-1" (click)="onViewTicket(i)">
+                                        <a type="button">
+                                            <i class="fa-solid fa-magnifying-glass"></i>
+                                        </a>
+                                    </span>
+                                    <span class="px-1" (click)="onAlertTicket(content)">
+                                        <a type="button">
+                                            <i class="fa-solid fa-bell"></i>
+                                        </a>
+                                    </span>                                    
+                                </td>
+                                <td>{{data.itemNumber}}</td>
+                                <td>{{data.formId}}</td>
+                                <td>{{data.category}}</td>
+                                <td>{{data.categoryDetails}}</td>
+                                <td>{{data.operationName}}</td>
+                                <td>{{data.firstOrganization}}</td>
+                                <td>{{data.status}}</td>
+                                <ng-template #content let-modal>
+                                    <app-ticket-alert-new [modalService]="this.modalService" [ticketId]="data.id"></app-ticket-alert-new>
+                                </ng-template>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

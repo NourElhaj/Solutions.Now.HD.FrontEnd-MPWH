@@ -1,0 +1,64 @@
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex align-items-center">
+            <div class="d-flex align-items-center me-2">
+                <span class="px-1">
+                    <a type="button" (click)="onDeleteRole()">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </span>
+                <span class="px-1">
+                    <a type="button" (click)="onEditRole(content)">
+                        <i class="fas fa-pen"></i>
+                    </a>
+                </span>
+            </div>
+            <div class="flex-grow-1">
+                <a style="cursor: pointer;" [routerLink]="[role.name]" routerLinkActive="active" class="list-group-item clearfix">
+                    <div>
+                        <h4 class="list-group-item-heading link-primary">{{ role.name }}</h4>
+                        <p class="list-group-item-text">{{ role.displayName }}</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #content let-modal>
+    <app-role-edit [modalService]="this.modalService" [role]="this.role"></app-role-edit>
+</ng-template>
+
+
+<!-- <div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-1 d-flex align-items-center">
+                <span class="px-1">
+                    <a type="button" (click)="onDeleteRole()">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </span>
+                <span class="px-1">
+                    <a type="button" (click)="onEditRole(content)">
+                        <i class="fas fa-pen"></i>
+                    </a>
+                </span>
+            </div>
+            
+            <div class="col-11">
+                <a style="cursor: pointer;"               
+                [routerLink]="[role.name]" 
+                routerLinkActive="active"
+                    class="list-group-item clearfix">
+                    <div>
+                        <h4 class="list-group-item-heading link-primary">{{ role.name }}</h4>
+                        <p class="list-group-item-text">{{ role.displayName }}</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #content let-modal>
+    <app-role-edit [modalService]="this.modalService" [role]="this.role"></app-role-edit>
+</ng-template> khaled -->
