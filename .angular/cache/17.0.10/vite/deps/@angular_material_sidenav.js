@@ -23,16 +23,16 @@ import {
 import "./chunk-ALDSJXAE.js";
 import "./chunk-C2NXVSLX.js";
 import {
+  BidiModule,
+  Directionality
+} from "./chunk-DKVHUQN3.js";
+import {
   animate,
   state,
   style,
   transition,
   trigger
 } from "./chunk-4WSUWVZS.js";
-import {
-  BidiModule,
-  Directionality
-} from "./chunk-DKVHUQN3.js";
 import "./chunk-M5QKIPVQ.js";
 import {
   DOCUMENT
@@ -102,6 +102,7 @@ import {
   ɵɵtemplate,
   ɵɵviewQuery
 } from "./chunk-7QGL4YRW.js";
+import "./chunk-BQTYKBYB.js";
 import {
   animationFrameScheduler,
   asapScheduler,
@@ -109,7 +110,6 @@ import {
   isObservable,
   merge
 } from "./chunk-WI6LBH4V.js";
-import "./chunk-BQTYKBYB.js";
 import {
   Observable,
   Subject,

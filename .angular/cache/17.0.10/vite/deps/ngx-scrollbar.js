@@ -65,12 +65,12 @@ import {
   ɵɵtemplate,
   ɵɵviewQuery
 } from "./chunk-7QGL4YRW.js";
+import "./chunk-BQTYKBYB.js";
 import {
   animationFrameScheduler,
   fromEvent,
   merge
 } from "./chunk-WI6LBH4V.js";
-import "./chunk-BQTYKBYB.js";
 import {
   BehaviorSubject,
   EMPTY,
